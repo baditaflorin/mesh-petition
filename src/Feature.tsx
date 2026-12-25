@@ -74,7 +74,7 @@ function Body({ room, config }: { room: YRoom; config: MeshConfig }) {
     .sort((a, b) => b.ts - a.ts);
 
   const mySig = signatures.valueOf(room.peerId);
-  const roomUrl = `${location.origin}${location.pathname}`;
+  const roomUrl = `${location.origin}${location.pathname}#r=${encodeURIComponent(room.roomId)}`;
   const inviteQR = makeScanPayload(room.roomId, "PETITION", title);
 
   const exportSignatures = () => {
